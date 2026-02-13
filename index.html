@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya ❤️ My Saiyaara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* Romantic Glow Card */
+.card{
+background:rgba(255,255,255,0.15);
+padding:50px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 40px rgba(255,255,255,0.3);
+animation:fadeIn 2s ease-in-out;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:3.5rem;
+margin-bottom:20px;
+animation:glow 2s infinite alternate;
+}
+
+p{
+font-size:1.2rem;
+margin-bottom:30px;
+line-height:1.6;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+.yes{
+background:white;
+color:#ff4b5c;
+}
+
+.no{
+background:#ff4b5c;
+color:white;
+position:relative;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 25px white;}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* Popup */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:50px;
+border-radius:25px;
+color:#ff4b5c;
+font-size:1.5rem;
+animation:fadeIn 1s ease-in-out;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Saiyaara YouTube Background Music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1&loop=1&playlist=YOUR_VIDEO_ID"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<div class="card">
+<h1>Priya ❤️</h1>
+
+<p>
+You are my Saiyaara…  
+The melody of my life.  
+Every heartbeat sings your name.  
+Will you stay with me forever? 💍
+</p>
+
+<button class="yes" onclick="showLove()">Yes 💖</button>
+<button class="no" onmouseover="moveButton()">No 😜</button>
+
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+✨ Priya Said YES ✨ <br><br>
+I promise to love you forever ❤️
+</div>
+</div>
+
+<script>
+
+/* Moving No Button */
+function moveButton(){
+const btn=document.querySelector(".no");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+}
+
+/* Yes Popup */
+function showLove(){
+document.getElementById("popup").style.display="flex";
+fireworks();
+}
+
+/* Floating Hearts */
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,400);
+
+/* Fireworks Effect */
+function fireworks(){
+for(let i=0;i<30;i++){
+let spark=document.createElement("div");
+spark.style.position="absolute";
+spark.style.width="8px";
+spark.style.height="8px";
+spark.style.background="gold";
+spark.style.borderRadius="50%";
+spark.style.left="50%";
+spark.style.top="50%";
+spark.style.transition="1s";
+document.body.appendChild(spark);
+
+setTimeout(()=>{
+spark.style.left=Math.random()*100+"vw";
+spark.style.top=Math.random()*100+"vh";
+spark.style.opacity="0";
+},10);
+
+setTimeout(()=>{spark.remove();},1000);
+}
+}
+
+</script>
+
+</body>
+</html>
